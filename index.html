@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>HORSEVİP CONFiG BiLGi | Multi-Language Safe Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0f1e, #03060c);
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Inter', sans-serif;
+            color: #eef5ff;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Dil Butonları */
+        .lang-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .lang-btn {
+            background: rgba(12, 20, 30, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #ccf4ff;
+        }
+
+        .lang-btn:hover {
+            background: #0cf20c30;
+            border-color: #0cf;
+            transform: translateY(-2px);
+        }
+
+        .lang-btn.active {
+            background: #0cf;
+            color: #07111c;
+            border-color: #0cf;
+            box-shadow: 0 0 12px #0cf;
+        }
+
+        /* Kart stili */
+        .card {
+            background: rgba(12, 20, 30, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0b1825, #07111c);
+            padding: 2rem 2rem 1.8rem 2rem;
+            border-bottom: 2px solid #00ccff40;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #00ccff20;
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #7df9ff;
+            border: 1px solid #00ffff60;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #ffffff, #7df0ff, #3bc0fc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub {
+            font-size: 1rem;
+            color: #b0d4ff;
+            border-left: 3px solid #0cf;
+            padding-left: 1rem;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid #0cf;
+            padding-left: 1rem;
+        }
+
+        .warning-box {
+            background: rgba(255, 80, 40, 0.12);
+            border-left: 5px solid #ff5e3a;
+            padding: 1.2rem 1.5rem;
+            border-radius: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .success-box {
+            background: rgba(0, 255, 200, 0.08);
+            border-left: 5px solid #0cf;
+            padding: 1rem 1.5rem;
+            border-radius: 1.2rem;
+        }
+
+        .rules-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .rules-table th {
+            background: #0cf20c20;
+            text-align: left;
+            padding: 1rem 1.2rem;
+            font-weight: 600;
+            color: #bbf0ff;
+            border-bottom: 1px solid #2c4c6e;
+        }
+
+        .rules-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #1e3a4d;
+            vertical-align: top;
+            background: #05161e40;
+        }
+
+        .rules-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge-safe {
+            background: #00cc8840;
+            color: #b3ffec;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .badge-warn {
+            background: #ff884d30;
+            color: #ffc89c;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        .grid-benefits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .benefit-item {
+            flex: 1;
+            min-width: 180px;
+            background: rgba(0, 30, 40, 0.6);
+            border-radius: 1.2rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #1e90ff30;
+        }
+
+        .footer-note {
+            background: #07131e;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.8rem;
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+
+        hr {
+            border-color: #0cf20c30;
+            margin: 1rem 0;
+        }
+
+        .glow-text {
+            color: #7df9ff;
+            font-weight: 600;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.9rem; }
+            .content { padding: 1.2rem; }
+            .section-title { font-size: 1.3rem; }
+            .lang-bar { justify-content: center; }
+        }
+
+        [data-lang] {
+            display: none;
+        }
+
+        [data-lang].active-lang {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Dil Butonları -->
+    <div class="lang-bar">
+        <button class="lang-btn active" data-lang-key="tr">🇹🇷 TÜRKÇE</button>
+        <button class="lang-btn" data-lang-key="en">🇬🇧 ENGLISH</button>
+        <button class="lang-btn" data-lang-key="ru">🇷🇺 РУССКИЙ</button>
+        <button class="lang-btn" data-lang-key="ar">🇸🇦 العربية</button>
+    </div>
+
+    <div class="card">
+        <!-- TÜRKÇE İÇERİK -->
+        <div data-lang="tr" class="active-lang">
+            <div class="hero">
+                <div class="hero-badge">🐎 HORSEVİP · GÜVENLİK PROTOKOLÜ</div>
+                <h1>HORSEVİP CONFiG BiLGi</h1>
+                <div class="sub">🛡️ Anti-Cheat Tespiti YOK · Sadece İnsan Faktörüne Karşı Korunma Kılavuzu</div>
+            </div>
+            <div class="content">
+                <div class="section"><div class="section-title">⚡ SİSTEM GARANTİSİ & TEKNİK GERÇEKLER</div>
+                <div class="success-box"><p>✅ <strong class="glow-text">Anti-Cheat (Aticheat) tarafından otomatik tespit → YOK</strong><br>✅ <strong class="glow-text">Donanım banı (HWID) riski → YOK</strong><br>✅ <strong class="glow-text">Anlık sistem banı → YOK</strong><br>🧠 Kullandığımız konfigürasyon, PUBG Mobile anti-hile motoru tarafından <strong>şu an için algılanmıyor</strong>. <strong>Tek risk kaynağı:</strong> Oyuncu raporları + dedektif/gözlemci incelemesi.</p></div>
+                <div class="warning-box"><p>⚠️ <strong>Peki Ban Nereden Gelebilir?</strong><br>Ban riski <strong>yalnızca 2 şekilde</strong> oluşur:<br>1️⃣ <strong>Oyuncu Raporları (Manual Report)</strong> – Çok fazla rapor edilirsen, sistem seni ön incelemeye alır.<br>2️⃣ <strong>Dedektif / Gözlemci Sistemi (Spectate Ban)</strong> – Maç içinde bir gözlemci seni izleyip şüpheli hareketlerini tespit ederse ban raporu oluşturabilir.</p></div></div>
+                
+                <div class="section"><div class="section-title">🛠️ BAN YEMEMEK İÇİN YAPMAN GEREKENLER</div>
+                <table class="rules-table"><thead><tr><th>Kural</th><th>Açıklama</th></tr></thead>
+                <tbody>
+                    <tr><td>🚫 Aşırıya kaçma</td><td>Her maçta 6-12 kill idealdir. Fazla dikkat çekme.</td></tr>
+                    <tr><td>👁️ Wallhack'i gizli kullan</td><td>Yerde yatanları doğal reaksiyonla vur, duvarlara odaklanma.</td></tr>
+                    <tr><td>🎯 Aimbot optimizasyonu</td><td>Aimbot’u %100 değil, düşük hassasiyet (4. kademe) kullan.</td></tr>
+                    <tr><td>📢 Rapor yedirme</td><td>Maç sonu tebrik mesajı at, toxic olma.</td></tr>
+                    <tr><td>🕵️ Dedektif şüphesi</td><td>İzleniyorsan anlık kapat-aç yap veya ayarları gizle.</td></tr>
+                    <tr><td>👑 Hesap kalitesi</td><td>Eski, levelı yüksek, skinli hesaplar kullan.</td></tr>
+                    <tr><td>🔄 Güncelleme takibi</td><td>Büyük güncellemelerden sonra 2-3 gün hile kullanma.</td></tr>
+                </tbody></table>
+                <div class="success-box">💡 Kurallara uyduğun sürece hesapların aylarca sorunsuz kalır.</div></div>
+                
+                <div class="section"><div class="section-title">🔒 TEKNİK GARANTİ & RİSK YÖNETİMİ</div>
+                <div class="grid-benefits"><div class="benefit-item">🧬 Anti-Cheat Tespiti<br><span class="badge-safe">Yok / Pasif</span></div><div class="benefit-item">💻 HWID Ban Riski<br><span class="badge-safe">Bulunmuyor</span></div><div class="benefit-item">⚡ Anlık Sistem Banı<br><span class="badge-safe">Yok</span></div><div class="benefit-item">👥 Rapor / Dedektif<br><span class="badge-warn">Tek Risk</span></div></div>
+                <p>🚨 HORSEVİP CONFiG, PUBG Mobile ile uyumludur. Anti-cheat motoru bu yapılandırmayı algılamıyor. Dedektif izlemesi ve raporlar dışında ban riski yoktur.</p></div>
+                
+                <div class="section"><div class="section-title">⚠️ BAN YERSEM NE OLUR?</div>
+                <div class="warning-box"><p>Rapor / dedektif kaynaklı ban yersen sadece <strong>hesap gider</strong>. Donanım veya IP banı yoktur. Yeni hesapla devam edebilirsin. Kurallara uyanların %95'i aylarca sorunsuz oynar.</p></div></div>
+                
+                <div class="footer-note"><p>🛡️ Bilinçli kullanım = uzun ömürlü hesaplar. HORSEVİP config ile birlikte gönderilir.</p><p>📌 PUBG Mobile Güncel | HWID Koruma Mevcut</p></div>
+            </div>
+        </div>
+
+        <!-- İNGİLİZCE -->
+        <div data-lang="en">
+            <div class="hero"><div class="hero-badge">🐎 HORSEVİP · SECURITY PROTOCOL</div><h1>HORSEVİP CONFiG INFO</h1><div class="sub">🛡️ NO Anti-Cheat Detection · Human Factor Only Guide</div></div>
+            <div class="content">
+                <div class="section"><div class="section-title">⚡ SYSTEM GUARANTEE & TECHNICAL FACTS</div><div class="success-box"><p>✅ <strong class="glow-text">Anti-Cheat (Aticheat) automatic detection → NO</strong><br>✅ <strong class="glow-text">Hardware ban (HWID) risk → NO</strong><br>✅ <strong class="glow-text">Instant system ban → NO</strong><br>🧠 Our config is <strong>not detected</strong> by PUBG Mobile anti-cheat. <strong>Only risk:</strong> Player reports + spectator review.</p></div>
+                <div class="warning-box"><p>⚠️ <strong>Where Can Bans Come From?</strong><br>Only 2 ways:<br>1️⃣ <strong>Manual Reports</strong> – Too many reports trigger review.<br>2️⃣ <strong>Spectator System (Spectate Ban)</strong> – A detective watches you and reports suspicious behavior.</p></div></div>
+                <div class="section"><div class="section-title">🛠️ HOW TO AVOID BANS</div>
+                <table class="rules-table"><thead><tr><th>Rule</th><th>Description</th></tr></thead>
+                <tbody><tr><td>🚫 Don't overdo</td><td>6-12 kills per match ideal. Don't attract attention.</td></tr><tr><td>👁️ Use Wallhack discreetly</td><td>Act naturally, don't focus on enemies through walls.</td></tr><tr><td>🎯 Aimbot optimization</td><td>Use low sensitivity (level 4), no instant snap to head.</td></tr><tr><td>📢 Avoid reports</td><td>Send congratulations after matches, don't be toxic.</td></tr><tr><td>🕵️ Spectator suspicion</td><td>If being watched, toggle off/on or hide settings.</td></tr><tr><td>👑 Account quality</td><td>Use old, high-level accounts with skins.</td></tr><tr><td>🔄 Update tracking</td><td>After major updates, wait 2-3 days before using.</td></tr></tbody></table>
+                <div class="success-box">💡 Follow these rules and your accounts will stay safe for months.</div></div>
+                <div class="section"><div class="section-title">🔒 TECHNICAL GUARANTEE</div><div class="grid-benefits"><div class="benefit-item">🧬 Anti-Cheat Detection<br><span class="badge-safe">No / Passive</span></div><div class="benefit-item">💻 HWID Ban Risk<br><span class="badge-safe">None</span></div><div class="benefit-item">⚡ Instant System Ban<br><span class="badge-safe">No</span></div><div class="benefit-item">👥 Reports/Spectator<br><span class="badge-warn">Only Risk</span></div></div>
+                <p>🚨 HORSEVİP CONFiG is optimized for PUBG Mobile. Anti-cheat does not detect this configuration. No ban risk except spectator and reports.</p></div>
+                <div class="footer-note"><p>🛡️ Smart usage = long-lasting accounts. Delivered with HORSEVİP config.</p><p>📌 PUBG Mobile Updated | HWID Protection Active</p></div>
+            </div>
+        </div>
+
+        <!-- RUSÇA -->
+        <div data-lang="ru">
+            <div class="hero"><div class="hero-badge">🐎 HORSEVİP · ПРОТОКОЛ БЕЗОПАСНОСТИ</div><h1>HORSEVİP CONFiG ИНФО</h1><div class="sub">🛡️ НЕТ обнаружения античитом · Только человеческий фактор</div></div>
+            <div class="content">
+                <div class="section"><div class="section-title">⚡ ГАРАНТИЯ СИСТЕМЫ</div><div class="success-box"><p>✅ <strong class="glow-text">Автоматическое обнаружение античитом → НЕТ</strong><br>✅ <strong class="glow-text">Риск HWID бана → НЕТ</strong><br>✅ <strong class="glow-text">Мгновенный системный бан → НЕТ</strong><br>🧠 Наша конфигурация <strong>не обнаруживается</strong> античитом PUBG Mobile. <strong>Единственный риск:</strong> репорты игроков + наблюдение спектатора.</p></div>
+                <div class="warning-box"><p>⚠️ <strong>Откуда может прийти бан?</strong><br>Только 2 способа:<br>1️⃣ <strong>Репорты игроков</strong> – слишком много репортов приводят к проверке.<br>2️⃣ <strong>Система наблюдателя</strong> – детектив смотрит за тобой и сообщает о подозрительных действиях.</p></div></div>
+                <div class="section"><div class="section-title">🛠️ КАК ИЗБЕЖАТЬ БАНА</div>
+                <table class="rules-table"><thead><tr><th>Правило</th><th>Описание</th></tr></thead>
+                <tbody><tr><td>🚫 Не перегибай</td><td>6-12 убийств за матч идеально. Не привлекай внимание.</td></tr><tr><td>👁️ Используй Wallhack скрытно</td><td>Реагируй естественно, не фокусируйся на врагах сквозь стены.</td></tr><tr><td>🎯 Оптимизация Aimbot</td><td>Низкая чувствительность (уровень 4), без мгновенного наведения на голову.</td></tr><tr><td>📢 Избегай репортов</td><td>Пиши «gg» после матча, не токсичь.</td></tr><tr><td>🕵️ Подозрение наблюдателя</td><td>Если следят – выключи/включи настройки.</td></tr><tr><td>👑 Качество аккаунта</td><td>Используй старые, прокачанные аккаунты со скинами.</td></tr><tr><td>🔄 Отслеживание обновлений</td><td>После крупных обновлений жди 2-3 дня.</td></tr></tbody></table>
+                <div class="success-box">💡 Следуй правилам – аккаунты будут в безопасности месяцами.</div></div>
+                <div class="footer-note"><p>🛡️ Умное использование = долговечные аккаунты. Поставляется с конфигом HORSEVİP.</p></div>
+            </div>
+        </div>
+
+        <!-- ARAPÇA -->
+        <div data-lang="ar" dir="rtl">
+            <div class="hero"><div class="hero-badge">🐎 HORSEVİP · بروتوكول الأمان</div><h1>معلومات HORSEVİP CONFiG</h1><div class="sub">🛡️ لا يوجد اكتشاف لمكافحة الغش · دليل الحماية من العامل البشري فقط</div></div>
+            <div class="content">
+                <div class="section"><div class="section-title">⚡ ضمان النظام والحقائق التقنية</div><div class="success-box"><p>✅ <strong class="glow-text">اكتشاف تلقائي من نظام مكافحة الغش → لا</strong><br>✅ <strong class="glow-text">خطر حظر الجهاز (HWID) → لا</strong><br>✅ <strong class="glow-text">حظر فوري من النظام → لا</strong><br>🧠 الإعدادات <strong>غير مكتشفة</strong> بواسطة نظام مكافحة الغش في PUBG Mobile. <strong>المخاطر الوحيدة:</strong> تقارير اللاعبين + مراقبة المراقب.</p></div>
+                <div class="warning-box"><p>⚠️ <strong>من أين يمكن أن يأتي الحظر؟</strong><br>فقط بطريقتين:<br>1️⃣ <strong>تقارير اللاعبين</strong> – التقارير الكثيرة تؤدي إلى المراجعة.<br>2️⃣ <strong>نظام المراقب</strong> – مراقب يشاهدك ويبلغ عن تحركات مشبوهة.</p></div></div>
+                <div class="section"><div class="section-title">🛠️ كيف تتجنب الحظر</div>
+                <table class="rules-table"><thead><tr><th>القاعدة</th><th>الشرح</th></tr></thead>
+                <tbody><tr><td>🚫 لا تبالغ</td><td>6-12 قتلة في المباراة مثالية. لا تجذب الانتباه.</td></tr><tr><td>👁️ استخدم Wallhack بتكتم</td><td>تصرف بشكل طبيعي، لا تركز على الأعداء عبر الجدران.</td></tr><tr><td>🎯 تحسين الـ Aimbot</td><td>استخدم حساسية منخفضة (المستوى 4)، بدون تثبيت فوري على الرأس.</td></tr><tr><td>📢 تجنب التقارير</td><td>أرسل تحية بعد المباراة، لا تكن ساماً.</td></tr><tr><td>🕵️ شك المراقب</td><td>إذا كنت مراقباً، قم بإيقاف التشغيل/التشغيل أو إخفاء الإعدادات.</td></tr><tr><td>👑 جودة الحساب</td><td>استخدم حسابات قديمة بمستوى عالٍ وجلود.</td></tr><tr><td>🔄 متابعة التحديثات</td><td>بعد التحديثات الكبيرة، انتظر 2-3 أيام قبل الاستخدام.</td></tr></tbody></table>
+                <div class="success-box">💡 اتبع هذه القواعد وستبقى حساباتك آمنة لأشهر.</div></div>
+                <div class="footer-note"><p>🛡️ الاستخدام الذكي = حسابات طويلة الأمد. يتم التسليم مع إعدادات HORSEVİP.</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const langBtns = document.querySelectorAll('.lang-btn');
+    const langContents = document.querySelectorAll('[data-lang]');
+
+    langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const langKey = btn.getAttribute('data-lang-key');
+            
+            langBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            langContents.forEach(content => {
+                content.classList.remove('active-lang');
+                if (content.getAttribute('data-lang') === langKey) {
+                    content.classList.add('active-lang');
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
